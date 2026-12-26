@@ -98,3 +98,5 @@ The sole author was the sole participant and did not apply for prior institution
 Mohammed Ibrahim (2026). *Single-Channel sEMG Gesture Recognition for a Low-Cost Hand Controller: Cross-Session Evaluation and ESP32-S3 Inference*. Zenodo, Preprint, v1.0.
 
 https://doi.org/10.5281/zenodo.25649539
+
+The MIT license covers original software in this repository. The separate manuscript, research recordings and third-party resources are outside that license. Dependencies retain their original licenses.
