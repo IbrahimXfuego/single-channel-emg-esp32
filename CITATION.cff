@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the software if you use this implementation."
+title: "Single-channel sEMG gesture recognition on ESP32-S3"
+type: software
+authors:
+  - name: "Mohammed Ibrahim"
+license: MIT

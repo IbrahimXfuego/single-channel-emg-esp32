@@ -1,0 +1,113 @@
+{
+  "classes": [
+    "rest",
+    "open",
+    "close",
+    "point",
+    "thumbs_up"
+  ],
+  "recent_confusion": [
+    [
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      7
+    ]
+  ],
+  "trials_per_period": 50,
+  "replay_ms": {
+    "median": 13.42,
+    "p95": 15.489,
+    "max": 15.675
+  },
+  "soft_votes": [
+    {
+      "window_ms": 400,
+      "source": "bio",
+      "correct": 46,
+      "close": 9,
+      "false_close": 0
+    },
+    {
+      "window_ms": 400,
+      "source": "combined",
+      "correct": 46,
+      "close": 10,
+      "false_close": 1
+    },
+    {
+      "window_ms": 600,
+      "source": "bio",
+      "correct": 47,
+      "close": 10,
+      "false_close": 0
+    }
+  ],
+  "recent_training": {
+    "centered": {
+      "local": {
+        "older": 39,
+        "recent": 42
+      },
+      "local_vote": {
+        "older": 40,
+        "recent": 47
+      },
+      "transfer": {
+        "older": 41,
+        "recent": 42
+      },
+      "transfer_vote": {
+        "older": 40,
+        "recent": 47
+      }
+    },
+    "rolling": {
+      "local": {
+        "older": 40,
+        "recent": 37
+      },
+      "local_vote": {
+        "older": 41,
+        "recent": 43
+      },
+      "transfer": {
+        "older": 41,
+        "recent": 37
+      },
+      "transfer_vote": {
+        "older": 42,
+        "recent": 43
+      }
+    }
+  }
+}
