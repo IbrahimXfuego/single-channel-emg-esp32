@@ -22,9 +22,23 @@ The V3-only vote and the BioPatRec-assisted vote both scored 80% on older trials
 
 All 50 ESP32-S3 replay labels matched Python. Median computation was **13.42 ms** per update (95th percentile 15.489 ms). Each update uses two seconds of signal plus filter context and advances by 100 ms. Computation excludes acquisition, transport and mechanical response.
 
-## Quick start
+## Build the study model
 
-Use Python 3.12 in a fresh virtual environment. Open this directory in VS Code with PlatformIO or run the following from the repository root.
+Download the [v1.0.0 ESP32 inference weights](https://github.com/IbrahimXfuego/single-channel-emg-esp32/releases/download/v1.0.0/esp32-vote600-inference-v1.zip) and extract the archive beside `platformio.ini`. Back up any locally trained files first. Check that `model_exports/` contains both `vote600.bin` (forest) and `vote600.hpp` (signal processing constants, scalers and classifier weights). The binary contains tree nodes and cannot be flashed separately.
+
+Using Python 3.12 in a fresh virtual environment, run these commands from the project root.
+
+~~~sh
+python -m pip install -r requirements.txt
+python -m platformio run -e gpio6_vote600 -t clean
+python -m platformio run -e gpio6_vote600
+~~~
+
+This builds the study classifier without retraining. The weights were personalized to one participant. Replaying the published trials also requires the private recordings. See the [verification hashes](results/model-checksums.md).
+
+## Synthetic demo
+
+Use a separate working copy for this demo. It overwrites the study weights. Open the directory in VS Code with PlatformIO or run the following from the repository root.
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -71,7 +85,7 @@ The PlatformIO target uses an ESP32-S3 with 16 MB flash and 8 MB PSRAM. The roll
 
 The aggregate [summary](results/summary.json) regenerates both plots with figures.py. The published counts come from the original study, independently of the demo. In a private check, fitting this code on the original 75 training trials with the original hidden layer reproduced both embedded model assets byte-for-byte and matched all 50 archived device decisions.
 
-To collect and label your own EMG data, follow the [recording steps](#recording-your-own-dataset), then use the [training instructions](#training-on-independent-recordings). The repository excludes raw recordings, participant-specific parameters and third-party datasets.
+To collect and label your own EMG data, follow the [recording steps](#recording-your-own-dataset), then use the [training instructions](#training-on-independent-recordings). The release includes the fitted ESP32 parameters. Raw recordings, the training checkpoint and third-party datasets are excluded.
 
 ## Study ethics
 

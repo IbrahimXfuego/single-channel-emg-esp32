@@ -1,6 +1,6 @@
-# Private model verification
+# Study model verification
 
-These SHA-256 digests identify the study model and its firmware exports. They allow an authorized recipient to verify a copy. None of these three files is distributed with the source package. They contain participant-specific parameters. A training run on synthetic inputs will produce different values.
+The [v1.0.0 release](https://github.com/IbrahimXfuego/single-channel-emg-esp32/releases/tag/v1.0.0) provides both ESP32 inference files. Verify the extracted files against these SHA-256 digests. The original Python checkpoint remains private and is listed for provenance. A training run on synthetic inputs will produce different values.
 
 | File | SHA-256 |
 | --- | --- |
