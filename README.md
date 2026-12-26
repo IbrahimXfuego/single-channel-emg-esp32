@@ -35,9 +35,24 @@ python figures.py
 
 The demo generates synthetic waveforms, fits a local network, checks predictions on a second synthetic batch and writes the C++ model assets into model_exports/. Generate the assets before building. Each training run overwrites those assets. Run a clean PlatformIO build after changing the model because the forest is embedded by the assembler. The demo does not require a connected board. Synthetic results do not estimate EMG accuracy.
 
+## Recording your own dataset
+
+This guide covers the five hand commands used in the final model. The published firmware streams predictions. To collect training data, use a separate recorder that logs raw samples from a single sEMG envelope channel. Before recording from anyone, including yourself, confirm the applicable ethics, consent and electrical safety requirements.
+
+1. **Set up the recording.** Sample the forearm envelope at 500 Hz. The study used 12-bit ADC readings. Record the session, trial number, gesture, phase, sample index, ADC value and timestamp for each sample. Document the arm, sensor position and gain for each session.
+2. **Run one round.** Cue `rest`, `open`, `close`, `point` and `thumbs_up` once each. For every cue, record 2 seconds of relaxed preparation, 3 seconds holding the requested gesture and 4 seconds of relaxation. For `rest`, keep the hand relaxed throughout. One round takes 45 seconds.
+3. **Separate training and evaluation.** For a five-command calibration run, record five rounds (25 trials). Reserve ten separate rounds (50 trials) for testing. To measure performance after reattachment, collect the test rounds in a separate session after reapplying the electrodes. Finish model selection before scoring those trials.
+4. **Prepare each trial.** Check for missing samples and labels. Convert the ADC values to floating point and subtract the median of the first 500 preparation samples from the hold. Save the complete corrected hold with its gesture label. Keep the original recordings private.
+5. **Save the two sets** as `train.npz` and `test.npz` using the format below. Keep all windows from each trial in the same set.
+
+This procedure gives a balanced calibration and test set. The paper's exploratory 94% result also used 50 additional targeted training trials and reused the evaluation trials for model selection.
+
 ## Training on independent recordings
 
+To train using only your own recordings, run the first command. Use the second command instead if you have a compatible pretrained layer.
+
 ~~~sh
+python train.py --train train.npz --test test.npz
 python train.py --train train.npz --test test.npz --layer hidden.npz
 ~~~
 
@@ -56,7 +71,11 @@ The PlatformIO target uses an ESP32-S3 with 16 MB flash and 8 MB PSRAM. The roll
 
 The aggregate [summary](results/summary.json) regenerates both plots with figures.py. The published counts come from the original study, independently of the demo. In a private check, fitting this code on the original 75 training trials with the original hidden layer reproduced both embedded model assets byte-for-byte and matched all 50 archived device decisions.
 
-Raw recordings, participant-specific parameters and third-party datasets are excluded. To request access, contact Mohammed Ibrahim at iammallickibrahim@gmail.com with the recording periods and intended research use. Requests are considered individually. The sole author was the sole participant and did not apply for prior institutional ethics approval or exemption.
+To collect and label your own EMG data, follow the [recording steps](#recording-your-own-dataset), then use the [training instructions](#training-on-independent-recordings). The repository excludes raw recordings, participant-specific parameters and third-party datasets.
+
+## Study ethics
+
+The sole author was the sole participant and did not apply for prior institutional ethics approval or exemption.
 
 ## Citation and terms
 
