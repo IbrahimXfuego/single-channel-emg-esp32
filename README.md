@@ -1,5 +1,7 @@
 # Single-channel sEMG gesture recognition on ESP32-S3
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649539.svg)](https://doi.org/10.5281/zenodo.25649539)
+
 **Mohammed Ibrahim · Rizvi College of Engineering, Mumbai**
 
 Can a single forearm channel distinguish five hand commands on a microcontroller? This project fits an equal-weight vote and runs it on an ESP32-S3. The commands are Rest, Open, Close, Point and Thumbs-up. The firmware reports predictions over USB. It does not actuate a hand.
@@ -93,6 +95,6 @@ The sole author was the sole participant and did not apply for prior institution
 
 ## Citation and terms
 
-Mohammed Ibrahim. *Single-Channel sEMG Gesture Recognition for a Low-Cost Hand Controller: Cross-Session Evaluation and ESP32-S3 Inference*. Research manuscript, 2026.
+Mohammed Ibrahim (2026). *Single-Channel sEMG Gesture Recognition for a Low-Cost Hand Controller: Cross-Session Evaluation and ESP32-S3 Inference*. Zenodo, Preprint, v1.0.
 
-The MIT license covers original software in this repository. The separate manuscript, research recordings and third-party resources are outside that license. Dependencies retain their original licenses.
+https://doi.org/10.5281/zenodo.25649539
